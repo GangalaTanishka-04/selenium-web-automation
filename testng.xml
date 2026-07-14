@@ -2,9 +2,11 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!-- Suite file used by Maven Surefire to run all TestNG classes together. -->
 <suite name="Web Application Automation Suite" verbose="1">
-    <test name="Login Tests">
+    <test name="Functional Tests">
         <classes>
             <class name="tests.LoginTests"/>
+            <class name="tests.NavigationTests"/>
+            <class name="tests.FormValidationTests"/>
         </classes>
     </test>
 </suite>

@@ -2,6 +2,8 @@ package pages;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -33,5 +35,19 @@ public abstract class BasePage {
     /** Waits until the current page address contains the supplied text. */
     protected boolean waitForUrlToContain(String expectedText) {
         return wait.until(ExpectedConditions.urlContains(expectedText));
+    }
+
+    /**
+     * Clicks an element after scrolling it into view. A JavaScript fallback handles
+     * public demo-site advertisements that occasionally cover otherwise valid controls.
+     */
+    protected void clickWithOverlayFallback(By locator) {
+        WebElement element = waitForClickable(locator);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+        try {
+            element.click();
+        } catch (ElementClickInterceptedException exception) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
     }
 }
