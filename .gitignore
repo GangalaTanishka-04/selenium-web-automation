@@ -1,0 +1,17 @@
+# Maven build output and TestNG-generated reports
+target/
+test-output/
+
+# IDE and operating-system files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Local browser-driver cache
+webdriver/
+
+# Local development tools downloaded only for this workspace
+.tools/
